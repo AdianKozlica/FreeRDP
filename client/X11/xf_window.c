@@ -911,7 +911,8 @@ void xf_SetWindowStyle(xfContext* xfc, xfAppWindow* appWindow, UINT32 style, UIN
 		 * dropdown.
 		 */
 		XSetWindowAttributes attrs = { 0 };
-		attrs.override_redirect = redirect ? True : False;
+		rdpContext* context = (rdpContext*)xfc;
+		attrs.override_redirect = (redirect && !context->settings->X11DisableOverrideRedirect) ? True : False;
 		LogDynAndXChangeWindowAttributes(xfc->log, xfc->display, appWindow->handle,
 		                                 CWOverrideRedirect, &attrs);
 	}

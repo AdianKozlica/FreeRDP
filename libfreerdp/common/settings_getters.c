@@ -1448,6 +1448,10 @@ BOOL freerdp_settings_set_bool(WINPR_ATTR_UNUSED rdpSettings* settings,
 			settings->Workarea = cnv.c;
 			break;
 
+		case FreeRDP_X11DisableOverrideRedirect:
+			settings->X11DisableOverrideRedirect = cnv.c;
+			break;
+
 		default:
 			WLog_ERR(TAG, "Invalid key index %" PRIuz " [%s|%s]", id,
 			         freerdp_settings_get_name_for_key(id),

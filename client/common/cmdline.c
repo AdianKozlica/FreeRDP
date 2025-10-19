@@ -5043,6 +5043,11 @@ static int parse_command_line(rdpSettings* settings, const COMMAND_LINE_ARGUMENT
 			if (!freerdp_settings_set_bool(settings, FreeRDP_DisableFullWindowDrag, !enable))
 				return fail_at(arg, COMMAND_LINE_ERROR);
 		}
+		CommandLineSwitchCase(arg, "x11-disable-override-redirect")
+		{	
+			if (!freerdp_settings_set_bool(settings, FreeRDP_X11DisableOverrideRedirect, enable))
+				return fail_at(arg, COMMAND_LINE_ERROR);
+		}
 		CommandLineSwitchCase(arg, "window-position")
 		{
 			const int rc = parse_command_line_option_window_pos(settings, arg);
