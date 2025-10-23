@@ -632,11 +632,41 @@ static BOOL xf_rail_window_common(rdpContext* context, const WINDOW_ORDER_INFO* 
 	if (fieldFlags & (WINDOW_ORDER_STATE_NEW | WINDOW_ORDER_FIELD_STYLE))
 		xf_SetWindowStyle(xfc, appWindow, appWindow->dwStyle, appWindow->dwExStyle);
 
+	if ((windowState->style & WS_POPUP) &&
+	    (windowState->extendedStyle & WS_EX_TOPMOST) &&
+	    (windowState->extendedStyle & WS_EX_TOOLWINDOW) &&
+		!appWindow->is_notification)
+	{
+		appWindow->is_notification = TRUE;
+	}
+
+	else if (!appWindow->is_notification && strcmp(appWindow->title, "New notification") == 0) {
+		appWindow->is_notification = TRUE;
+	}
+
+	if (
+		!windowState->style &&
+		!windowState->extendedStyle &&
+		!windowState->showState &&
+		appWindow->is_mapped &&
+		appWindow->is_notification)
+	{
+		appWindow->is_mapped = FALSE;
+		LogDynAndXUnmapWindow(xfc->log, xfc->display, appWindow->handle);
+	}
+
+	else if (!appWindow->is_mapped && appWindow->is_notification) {
+		appWindow->is_mapped = TRUE;
+		LogDynAndXMapWindow(xfc->log, xfc->display, appWindow->handle);
+	}
+
+
 	/* We should only be using the visibility rects for shaping the window */
 	/*if (fieldFlags & WINDOW_ORDER_FIELD_WND_RECTS)
 	{
 	    xf_SetWindowRects(xfc, appWindow, appWindow->windowRects, appWindow->numWindowRects);
 	}*/
+	XFlush(xfc->display);
 	return TRUE;
 }
 

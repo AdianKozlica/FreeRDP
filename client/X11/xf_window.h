@@ -156,6 +156,8 @@ struct xf_app_window
 
 	Pixmap pixmap;
 	XImage* image;
+
+	BOOL is_notification;
 };
 
 void xf_ewmhints_init(xfContext* xfc);
